@@ -6,8 +6,21 @@
 //
 import UIKit
 
+protocol LoginScreenProtocol: AnyObject {
+    func tappedLoginTabClient()
+    func tappedLoginTabEnterprise()
+    func tappedLogin()
+    func tappedRegister()
+    func tappedForgotPassword()
+}
+
 class LoginScreen: UIView {
     
+    private weak var delegate:LoginScreenProtocol?
+    
+    func delegate(delegate:LoginScreenProtocol){
+        self.delegate = delegate
+    }
     
     lazy var loginTitleLabel:UILabel = {
         let label = UILabel()
@@ -31,14 +44,17 @@ class LoginScreen: UIView {
         ]
         bt.layer.masksToBounds = true
         bt.backgroundColor = UIColor(red: 111/255.0, green: 143/255.0, blue: 226/255.0, alpha: 1)
+        bt.addTarget(self, action: #selector(tappedLoginTabClient) , for: .touchUpInside)
         return bt
     }()
+    
+  
     lazy var tabEnterprisetButton:UIButton = {
         let bt = UIButton()
         bt.translatesAutoresizingMaskIntoConstraints = false
         bt.setTitle("Empresa", for: .normal)
         bt.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24)
-        bt.setTitleColor(UIColor(red: 111/255.0, green: 143/255.0, blue: 226/255.0, alpha: 1), for: .normal)
+        
         bt.tintColor = UIColor.white
         bt.layer.cornerRadius = 16
         bt.layer.maskedCorners = [
@@ -46,8 +62,10 @@ class LoginScreen: UIView {
             .layerMaxXMaxYCorner
         ]
         bt.layer.masksToBounds = true
+        bt.setTitleColor(UIColor(red: 111/255.0, green: 143/255.0, blue: 226/255.0, alpha: 1), for: .normal)
         bt.layer.borderColor = CGColor(red: 218/255.0, green: 219/255.0, blue: 235/255.0, alpha: 1)
         bt.layer.borderWidth = 1
+        bt.addTarget(self, action: #selector(tappedLoginTabEnterpriset), for: .touchUpInside)
         return bt
     }()
     
@@ -95,6 +113,7 @@ class LoginScreen: UIView {
         button.backgroundColor = UIColor(red: 141/255.0, green: 109/255.0, blue: 233/255.0, alpha: 1)
         button.clipsToBounds = true
         button.layer.cornerRadius = 8
+        button.addTarget(self, action: #selector(tappedLoginButton), for: .touchUpInside)
         return button
     }()
     
@@ -111,6 +130,7 @@ class LoginScreen: UIView {
         button.setTitleColor(UIColor(red: 20/255.0, green: 72/255.0, blue: 179/255.0, alpha: 1), for: .normal)
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
         button.translatesAutoresizingMaskIntoConstraints = false
+        button.addTarget(self, action: #selector(tappedRegister), for: .touchUpInside)
         return button
     }()
     
@@ -127,9 +147,36 @@ class LoginScreen: UIView {
         button.setTitleColor(UIColor(red: 20/255.0, green: 72/255.0, blue: 179/255.0, alpha: 1), for: .normal)
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
         button.translatesAutoresizingMaskIntoConstraints = false
+        button.addTarget(self, action: #selector(tappedForgotPassword), for: .touchUpInside)
         return button
     }()
     
+    
+    @objc func tappedLoginTabClient() {
+        delegate?.tappedLoginTabClient()
+   }
+   
+   @objc func tappedLoginTabEnterpriset() {
+       delegate?.tappedLoginTabEnterprise()
+  }
+    
+    @objc func tappedLoginButton(){
+        delegate?.tappedLogin()
+    }
+    
+    @objc func tappedRegister(){
+        delegate?.tappedRegister()
+    }
+    
+    @objc func tappedForgotPassword(){
+        delegate?.tappedForgotPassword()
+    }
+    
+    func configTextFieldDelegate(delegate:UITextFieldDelegate){
+        emailTextField.delegate = delegate
+        passwordTextField.delegate = delegate
+    }
+ 
 
     init(){
         super.init(frame: .zero)
