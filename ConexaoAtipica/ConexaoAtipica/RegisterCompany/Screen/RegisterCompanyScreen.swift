@@ -7,7 +7,14 @@
 
 import UIKit
 
+protocol RegisterCompanyScreenProtocol: AnyObject {
+    func tappedBackButton()
+    func tappedRegisterButton()
+}
+
 class RegisterCompanyScreen: UIView {
+    
+    weak var delegate: RegisterCompanyScreenProtocol?
     
     lazy var backgroundImageView: UIImageView = {
         let IV = UIImageView()
@@ -23,7 +30,7 @@ class RegisterCompanyScreen: UIView {
         let image = UIImage(systemName: "chevron.left")
         button.setImage(image, for: .normal)
         button.tintColor = UIColor.brandPrimary
-        // button.addTarget(self, action: #selector(didTapReturnToLoginButton), for: .touchUpInside)
+        button.addTarget(self, action: #selector(tappedBackButton), for: .touchUpInside)
         return button
     }()
     
@@ -130,15 +137,24 @@ class RegisterCompanyScreen: UIView {
     }()
     
     lazy var registerButton: UIButton = {
-        let button =  UIButton()
+        let button =  UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.setTitle("Finalizar Cadastro", for: .normal)
         button.titleLabel?.font = UIFont.systemFont(ofSize: 20)
         button.backgroundColor = UIColor.buttonPrimary
         button.clipsToBounds = true
         button.layer.cornerRadius = 8
+        button.addTarget(self, action: #selector(tappedRegisterButtonn), for: .touchUpInside)
         return button
     }()
+    
+    @objc func tappedBackButton(){
+        delegate?.tappedBackButton()
+    }
+    
+    @objc func tappedRegisterButtonn(){
+        delegate?.tappedRegisterButton()
+    }
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -162,7 +178,7 @@ class RegisterCompanyScreen: UIView {
         registerView.addSubview(emailTextField)
         registerView.addSubview(passwordTextField)
         registerView.addSubview(repeatPasswordTextField)
-        registerView.addSubview(registerButton)
+        addSubview(registerButton)
     }
     
     func addConstraints(){
