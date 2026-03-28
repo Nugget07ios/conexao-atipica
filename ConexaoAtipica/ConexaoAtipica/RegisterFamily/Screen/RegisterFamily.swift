@@ -20,15 +20,12 @@ class RegisterFamily: UIView {
     lazy var scrollView: UIScrollView = {
         let SC = UIScrollView()
         SC.translatesAutoresizingMaskIntoConstraints = false
-//        SC.showsVerticalScrollIndicator = false
-//        SC.backgroundColor = .clear
         return SC
     }()
     
     lazy var contentView: UIView = {
         let CV = UIView()
         CV.translatesAutoresizingMaskIntoConstraints = false
-//        CV.backgroundColor = .clear
         return CV
     }()
     
@@ -246,12 +243,11 @@ class RegisterFamily: UIView {
             contentView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
             contentView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
             contentView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
-
             
             backgroundImageView.topAnchor.constraint(equalTo: contentView.topAnchor),
             backgroundImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
             backgroundImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            backgroundImageView.heightAnchor.constraint(equalTo: heightAnchor, multiplier: 1.3),
+            backgroundImageView.heightAnchor.constraint(equalTo: heightAnchor, multiplier: 16),
             
             backButton.centerYAnchor.constraint(equalTo: titleRegisterLabel.centerYAnchor),
             backButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
@@ -305,8 +301,6 @@ class RegisterFamily: UIView {
             registerButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             registerButton.heightAnchor.constraint(equalToConstant: 40),
             registerButton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -40),
-            
-            
         ])
     }
 }
