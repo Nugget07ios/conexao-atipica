@@ -20,12 +20,16 @@ class RegisterFamily: UIView {
     lazy var scrollView: UIScrollView = {
         let SC = UIScrollView()
         SC.translatesAutoresizingMaskIntoConstraints = false
+        SC.backgroundColor = .clear
+        SC.contentInsetAdjustmentBehavior = .never
+        SC.bounces = false
         return SC
     }()
     
     lazy var contentView: UIView = {
         let CV = UIView()
         CV.translatesAutoresizingMaskIntoConstraints = false
+        CV.backgroundColor = .clear
         return CV
     }()
     
@@ -89,7 +93,7 @@ class RegisterFamily: UIView {
             .foregroundColor: UIColor.systemGray
         ])
         textField.borderStyle = .roundedRect
-        textField.keyboardType = .emailAddress
+        textField.keyboardType = .default
         textField.autocorrectionType = .no
         textField.textColor = .black
         return textField
@@ -103,20 +107,20 @@ class RegisterFamily: UIView {
             .foregroundColor: UIColor.systemGray
         ])
         textField.borderStyle = .roundedRect
-        textField.keyboardType = .emailAddress
+        textField.keyboardType = .default
         textField.autocorrectionType = .no
         textField.textColor = .black
         return textField
     }()
     
-    lazy var ageDepedentTextField: UITextField = {
+    lazy var birthDependentTextField: UITextField = {
         let textField = UITextField()
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.backgroundColor = .white
         textField.attributedPlaceholder = NSAttributedString(string: "Data de Nascimento Dependente",
                                                              attributes: [.foregroundColor: UIColor.systemGray])
         textField.borderStyle = .roundedRect
-        textField.keyboardType = .emailAddress
+        textField.keyboardType = .default
         textField.autocorrectionType = .no
         textField.textColor = .black
         return textField
@@ -160,6 +164,7 @@ class RegisterFamily: UIView {
         textField.autocorrectionType = .no
         textField.textColor = .darkGray
         textField.isSecureTextEntry = true
+        textField.textContentType = .newPassword
         return textField
     }()
     
@@ -174,6 +179,7 @@ class RegisterFamily: UIView {
         textField.autocorrectionType = .no
         textField.textColor = .darkGray
         textField.isSecureTextEntry = true
+        textField.textContentType = .newPassword
         return textField
     }()
     
@@ -192,6 +198,7 @@ class RegisterFamily: UIView {
     @objc func tappedBackButton() {
         delegate?.tappedBackButton()
     }
+    
     @objc func tappedNivelOfAutism() {
         delegate?.tappedNivelOfAutism()
     }
@@ -202,7 +209,7 @@ class RegisterFamily: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = UIColor.white
+        backgroundColor = UIColor.clear
         addElements()
         addConstraints()
     }
@@ -222,7 +229,7 @@ class RegisterFamily: UIView {
         registerView.addSubview(titleDataLabel)
         registerView.addSubview(nameResponsibleTextField)
         registerView.addSubview(nameDependentTextField)
-        registerView.addSubview(ageDepedentTextField)
+        registerView.addSubview(birthDependentTextField)
         registerView.addSubview(nivelOfAutismButton)
         registerView.addSubview(emailTextField)
         registerView.addSubview(passwordTextField)
@@ -233,10 +240,10 @@ class RegisterFamily: UIView {
     func addConstraints(){
         NSLayoutConstraint.activate([
             
-            scrollView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor),
+            scrollView.topAnchor.constraint(equalTo: topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: bottomAnchor),
             
             contentView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
             contentView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
@@ -247,13 +254,13 @@ class RegisterFamily: UIView {
             backgroundImageView.topAnchor.constraint(equalTo: contentView.topAnchor),
             backgroundImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
             backgroundImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            backgroundImageView.heightAnchor.constraint(equalTo: heightAnchor, multiplier: 16),
+            backgroundImageView.widthAnchor.constraint(equalTo: contentView.widthAnchor),
             
             backButton.centerYAnchor.constraint(equalTo: titleRegisterLabel.centerYAnchor),
             backButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             
-            titleRegisterLabel.topAnchor.constraint(equalTo: contentView.topAnchor , constant: 20),
-            titleRegisterLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            titleRegisterLabel.topAnchor.constraint(equalTo: contentView.topAnchor , constant: 70),
+            titleRegisterLabel.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             
             registerImage.topAnchor.constraint(equalTo: titleRegisterLabel.bottomAnchor, constant: 10),
             registerImage.widthAnchor.constraint(equalTo: contentView.widthAnchor, multiplier: 0.6),
@@ -275,11 +282,11 @@ class RegisterFamily: UIView {
             nameDependentTextField.trailingAnchor.constraint(equalTo: registerView.trailingAnchor, constant: -5),
             nameDependentTextField.leadingAnchor.constraint(equalTo: registerView.leadingAnchor, constant: 5),
             
-            ageDepedentTextField.topAnchor.constraint(equalTo: nameDependentTextField.bottomAnchor, constant: 5),
-            ageDepedentTextField.trailingAnchor.constraint(equalTo: registerView.trailingAnchor, constant: -5),
-            ageDepedentTextField.leadingAnchor.constraint(equalTo: registerView.leadingAnchor, constant: 5),
+            birthDependentTextField.topAnchor.constraint(equalTo: nameDependentTextField.bottomAnchor, constant: 5),
+            birthDependentTextField.trailingAnchor.constraint(equalTo: registerView.trailingAnchor, constant: -5),
+            birthDependentTextField.leadingAnchor.constraint(equalTo: registerView.leadingAnchor, constant: 5),
             
-            nivelOfAutismButton.topAnchor.constraint(equalTo: ageDepedentTextField.bottomAnchor, constant: 5),
+            nivelOfAutismButton.topAnchor.constraint(equalTo: birthDependentTextField.bottomAnchor, constant: 5),
             nivelOfAutismButton.trailingAnchor.constraint(equalTo: registerView.trailingAnchor, constant: -5),
             nivelOfAutismButton.leadingAnchor.constraint(equalTo: registerView.leadingAnchor, constant: 5),
             
