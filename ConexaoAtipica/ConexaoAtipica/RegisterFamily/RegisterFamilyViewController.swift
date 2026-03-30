@@ -7,10 +7,15 @@
 
 import UIKit
 
-class RegisterFamilyViewController: UIViewController {
+ class RegisterFamilyViewController: UIViewController {
     
     var screen: RegisterFamily = RegisterFamily()
     var viewModel: RegisterFamilyViewModel = RegisterFamilyViewModel()
+    
+    let datePickerView = UIView()
+    let datePicker = UIDatePicker()
+    let datePickerToolbar = UIToolbar()
+    let buttonDatePickerToolbar = UIBarButtonItem()
     
     override func loadView() {
         view = screen
@@ -20,8 +25,46 @@ class RegisterFamilyViewController: UIViewController {
         super.viewDidLoad()
         screen.delegate = self
         viewModel.delegate = self
+        configureBirthDatePicker()
     }
     
+    func configureBirthDatePicker(){
+                
+        datePicker.translatesAutoresizingMaskIntoConstraints = false
+        datePicker.datePickerMode = .date
+        datePicker.maximumDate = Date()
+        datePicker.preferredDatePickerStyle = .wheels
+        datePicker.countDownDuration = 34.0
+        datePicker.addTarget(self, action: #selector (tappedDatePicker), for: .valueChanged)
+        
+        datePickerToolbar.sizeToFit()
+        datePickerToolbar.setItems([buttonDatePickerToolbar], animated: true)
+        datePickerToolbar.backgroundColor = .backgrondView
+        
+                buttonDatePickerToolbar.tintColor = UIColor.buttonPrimary
+                buttonDatePickerToolbar.title = " Selecionar data de nascimento"
+                buttonDatePickerToolbar.target = self
+                buttonDatePickerToolbar.action = #selector(confirmBirthDate)
+        
+        screen.birthDependentTextField.inputView = datePicker
+        screen.birthDependentTextField.inputAccessoryView = datePickerToolbar
+    }
+     
+     @objc func tappedDatePicker() {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd/MM/yyyy"
+        screen.birthDependentTextField.text = formatter.string(from: datePicker.date)
+      
+    }
+     
+     @objc func confirmBirthDate() {
+         let formatter = DateFormatter()
+         formatter.dateFormat = "dd/MM/yyyy"
+         screen.birthDependentTextField.text = formatter.string(from: datePicker.date)
+         screen.birthDependentTextField.resignFirstResponder()
+     }
+     
+
     func didTapedNivelOfAutism () {
         let alert =  UIAlertController(title: "Nivel de Autismo", message: nil, preferredStyle: .actionSheet)
         
@@ -43,6 +86,7 @@ class RegisterFamilyViewController: UIViewController {
 }
 
 extension RegisterFamilyViewController: RegisterFamilyProtocol {
+    
     func tappedBackButton() {
         
     }
@@ -57,8 +101,13 @@ extension RegisterFamilyViewController: RegisterFamilyProtocol {
 }
 
 extension RegisterFamilyViewController: RegisterFamilyViewModelProtocol {
-    func didTapedOfAutism(_ level: String) {
+    func didTapBirthDate(date: String) {
+ 
+    }
+    
+    func didTapAutismLevel(_ level: String) {
         screen.nivelOfAutismButton.setAttributedTitle(NSAttributedString(string:  level,
                                                                          attributes: [.foregroundColor: UIColor.systemGray]), for: .normal)
     }
 }
+
